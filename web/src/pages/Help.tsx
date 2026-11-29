@@ -61,6 +61,9 @@ export function Help() {
 
       <details className="tech panel">
         <summary>Technical details (for developers and judges)</summary>
+        <p>
+          Judging the project? The <a href="#/judges">For judges</a> page is a 7-minute tour with links to the code for every requirement.
+        </p>
         <ul>
           <li>Runs on QoreChain testnet{health ? ` (EVM chain ${health.chainId})` : ""}.</li>
           <li>

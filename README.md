@@ -5,9 +5,13 @@ danger, and the bounty money is protected by post-quantum signatures.**
 
 Built for the QoreChain "Build Before Q-Day" hackathon, **Post-Quantum dApp** category.
 
+[![RedZone: can you trick the robot? Watch the 3-minute video](docs/cover-banner.jpg)](https://youtu.be/4COpOPSCXBs)
+
 | | |
 |---|---|
+| **Video (2:57)** | https://youtu.be/4COpOPSCXBs |
 | **Try it (testnet)** | https://redzone.malaysiawest.cloudapp.azure.com |
+| **For judges** | A 7-minute tour with links to the code for every requirement: https://redzone.malaysiawest.cloudapp.azure.com/#/judges |
 | **Project page** | https://build.qorechain.io/p/redzone |
 | **Audit** | Two-stage QCAI audit of the live contracts on the same Ethereum (EVM/Solidity) setting: 85/100 in stage 1 and 85/100 in stage 2. Every finding is marked fixed, covered by a named test, or a false positive with the reason, in [docs/AUDIT.md](docs/AUDIT.md); dated reports in [docs/audit/](docs/audit/) |
 | **Security pass** | 477 contract tests, 118 server tests, 6 live-chain tests, Slither and coverage, each finding with a verdict: [audits/verification/TRIAGE.md](audits/verification/TRIAGE.md) |

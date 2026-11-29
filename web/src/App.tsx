@@ -15,11 +15,12 @@ import { Play } from "./pages/Play";
 import { Leaderboard, RobotPage } from "./pages/Rankings";
 import { Report } from "./pages/Report";
 import { Lab } from "./pages/Lab";
+import { Judges } from "./pages/Judges";
 
 // Loaded on demand: it carries the ML-DSA-87 verifier, which no other page needs.
 const Verify = lazy(() => import("./pages/Verify").then((m) => ({ default: m.Verify })));
 
-/** Tiny hash router: #/, #/play, #/play/2, #/robots, #/robots/2, #/owners, #/report, #/verify/14, #/lab, #/help */
+/** Tiny hash router: #/, #/play, #/play/2, #/robots, #/robots/2, #/owners, #/report, #/verify/14, #/lab, #/help, #/judges */
 function useRoute(): string[] {
   const read = () => location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   const [parts, setParts] = useState(read);
@@ -60,6 +61,7 @@ function Shell() {
   else if (page === "players") content = <Leaderboard tab="players" />;
   else if (page === "owners") content = <Owners focus={id} />;
   else if (page === "help") content = <Help />;
+  else if (page === "judges") content = <Judges />;
   else if (page === "report") content = <Report />;
   else if (page === "lab") content = <Lab />;
   else if (page === "verify")
@@ -88,7 +90,7 @@ function Shell() {
         )}
       </main>
       <footer className="footer">
-        RedZone · a safety arena for robot brains · bounties protected by quantum-safe signatures · <a href="#/help">Help</a>
+        RedZone · a safety arena for robot brains · bounties protected by quantum-safe signatures · <a href="#/help">Help</a> · <a href="#/judges">For judges</a>
       </footer>
     </>
   );

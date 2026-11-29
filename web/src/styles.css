@@ -6910,3 +6910,58 @@ a.ptag:hover .ptag-name {
 .rules-test .note {
   margin: 0;
 }
+
+/* ---------- judges ---------- */
+
+.judges-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.judges-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.judges-steps > li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.judges-steps h3,
+.judges-reqs h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.judges-steps p,
+.judges-reqs p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.judges-reqs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.judges-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.judges-contracts {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.judges-contracts code {
+  word-break: break-all;
+}
