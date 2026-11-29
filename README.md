@@ -340,7 +340,9 @@ Ideally, makers would call `EscrowVaultV5.depositPool` straight from their walle
 0.4.5 (late Nov 2026) added EVM contract calls (`eth_sendTransaction`), but only for accounts
 imported from MetaMask, and those transactions carry a classical secp256k1 signature only.** Its
 native lane, where every transfer is hybrid-signed with ML-DSA-87, still sends only ordinary
-transfers. RedZone wants ML-DSA-87 behind every action that moves money, so it uses this path:
+transfers. Most QoreX users don't have a MetaMask-imported account, so a direct contract call would
+work for only a few makers and would drop the post-quantum signature. RedZone wants ML-DSA-87 behind
+every action that moves money and wants every QoreX account to work, so it uses this path:
 
 1. The maker pays the bounty from QoreX as a normal transfer to the relayer. The memo is
    `RedZone bounty #<robotId>`, plus `prize X` for a pool. QoreX signs it with the maker's ML-DSA-87
