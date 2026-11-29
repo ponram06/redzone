@@ -36,7 +36,6 @@ export const NAV = [
   { path: "lab", label: "Q-Day Lab", icon: "key", hint: "A leaked key, attacked live every hour" },
   { path: "report", label: "Report", icon: "report", hint: "How RedZone works, audits, tests" },
   { path: "help", label: "Help", icon: "help", hint: "Questions and answers" },
-  { path: "judges", label: "Judges", icon: "check", hint: "A 7-minute tour and where each requirement is in the code" },
 ] as const;
 
 /** The RedZone mark: a targeting reticle with a live red core. */
