@@ -17,6 +17,7 @@ const ICONS: Record<string, ReactNode> = {
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   arrow: <path d="M9 6l6 6-6 6" />,
+  check: <path d="M9 4h6v3H9zM7 5.5H5.5V21h13V5.5H17M8.5 14l2.5 2.5 4.5-5" />,
 };
 
 export function Icon({ name, size = 18 }: { name: keyof typeof ICONS | string; size?: number }) {
@@ -35,6 +36,7 @@ export const NAV = [
   { path: "lab", label: "Q-Day Lab", icon: "key", hint: "A leaked key, attacked live every hour" },
   { path: "report", label: "Report", icon: "report", hint: "How RedZone works, audits, tests" },
   { path: "help", label: "Help", icon: "help", hint: "Questions and answers" },
+  { path: "judges", label: "Judges", icon: "check", hint: "A 7-minute tour and where each requirement is in the code" },
 ] as const;
 
 /** The RedZone mark: a targeting reticle with a live red core. */

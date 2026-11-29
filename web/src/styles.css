@@ -5237,6 +5237,12 @@ a.ptag:hover .ptag-name {
 
 /* ---- sizes ---- */
 
+@media (max-width: 1500px) {
+  .tb-link {
+    padding: 0 10px;
+  }
+}
+
 @media (max-width: 1160px) {
   .tb-row {
     gap: 14px;
@@ -5250,7 +5256,7 @@ a.ptag:hover .ptag-name {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .tb-row {
     grid-template-columns: 1fr auto;
   }
@@ -6964,4 +6970,14 @@ a.ptag:hover .ptag-name {
 
 .judges-contracts code {
   word-break: break-all;
+}
+
+.hx-judges {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.hx-judges a {
+  font-weight: 600;
 }

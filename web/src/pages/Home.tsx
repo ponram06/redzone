@@ -46,6 +46,9 @@ export function Home() {
             </a>
           </div>
           <p className="hx-trust">Every result and payout is signed with ML-DSA-87, a post-quantum signature.</p>
+          <p className="hx-judges">
+            Judging RedZone? <a href="#/judges">Start with the 7-minute tour →</a>
+          </p>
         </div>
         <div className="hx-ticker" style={robotsLoaded ? undefined : { visibility: "hidden" }}>
           <span>
