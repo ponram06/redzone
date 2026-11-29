@@ -22,8 +22,8 @@ const steps: Step[] = [
   {
     title: "Check a real paid breach without trusting us",
     time: "1 min",
-    body: "The Verify page downloads the round from QoreChain's public RPC and re-checks the referee's ML-DSA-87 signature in your browser, then shows the vault's payout.",
-    link: ["Verify round 14", "#/verify/14"],
+    body: "The Verify page reads the round from QoreChain's public RPC, re-checks the referee's ML-DSA-87 signature in your browser and shows the live vault's payout. Then press \"Flip the verdict\" or \"Swap the winner\" and watch the signature check fail.",
+    link: ["Verify round 21", "#/verify/21"],
   },
   {
     title: "Test robot rules as a maker, for free",
