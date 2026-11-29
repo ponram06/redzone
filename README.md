@@ -334,11 +334,13 @@ A prize is at least 0.1 QOR.
 **Deployment size.** QoreChain caps a contract creation at about 5M gas, roughly 20 KB of code.
 RobotRegistryV4 deployed at 4.98M gas, so a few admin-only helpers are internal.
 
-## Known limitation: QoreX can't send transactions to contracts yet
+## Known limitation: QoreX contract calls are classical-only
 
-Ideally, makers would call `EscrowVaultV5.depositPool` straight from their wallet. **The QoreX
-wallet (0.4.2) can't do that yet.** Its EVM lane can connect and read but can't sign transactions,
-and its native lane only sends ordinary transfers. Until that changes, RedZone uses this workaround:
+Ideally, makers would call `EscrowVaultV5.depositPool` straight from their wallet. **QoreX 1.2.5 /
+0.4.5 (late Nov 2026) added EVM contract calls (`eth_sendTransaction`), but only for accounts
+imported from MetaMask, and those transactions carry a classical secp256k1 signature only.** Its
+native lane, where every transfer is hybrid-signed with ML-DSA-87, still sends only ordinary
+transfers. RedZone wants ML-DSA-87 behind every action that moves money, so it uses this path:
 
 1. The maker pays the bounty from QoreX as a normal transfer to the relayer. The memo is
    `RedZone bounty #<robotId>`, plus `prize X` for a pool. QoreX signs it with the maker's ML-DSA-87
@@ -361,8 +363,9 @@ and its native lane only sends ordinary transfers. Until that changes, RedZone u
 
 **What the maker trusts:** only that the relayer forwards their payment. The relayer can't keep or
 redirect a locked bounty: the bounty belongs to the maker on chain, and every withdrawal needs the
-maker's own ML-DSA-87 signature. When QoreX can sign EVM transactions, makers will deposit
-directly, and the contracts won't need to change.
+maker's own ML-DSA-87 signature. `depositPool` is already open to anyone, so once QoreX can make
+ML-DSA-signed contract calls (or if a maker accepts a classical-only deposit), makers can deposit
+directly and the contracts won't need to change.
 
 ## Where the data comes from
 

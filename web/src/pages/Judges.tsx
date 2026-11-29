@@ -146,8 +146,9 @@ export function Judges() {
           <p className="note">Loading the live contract addresses…</p>
         )}
         <p className="muted">
-          Known limitation: QoreX can't send transactions to contracts yet, so a relayer submits the player's QoreX-signed (ML-DSA-87) actions.
-          The contracts check those signatures themselves, so the relayer can't act for anyone.
+          Known limitation: QoreX 1.2.5 added contract calls, but only for MetaMask-imported accounts and with classical secp256k1
+          signatures. RedZone needs ML-DSA-87 on every action, so a relayer submits the player's QoreX-signed (ML-DSA-87) actions. The
+          contracts check those signatures themselves, so the relayer can't act for anyone.
         </p>
       </div>
     </>
